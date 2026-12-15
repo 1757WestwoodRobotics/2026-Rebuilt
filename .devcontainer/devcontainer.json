@@ -1,0 +1,29 @@
+{
+  "name": "1757 RobotPy Sim",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "features": {
+    "ghcr.io/devcontainers/features/desktop-lite:1": {
+      "version": "latest",
+      "password": "vscode",
+      "webPort": "6080"
+    }
+  },
+  "forwardPorts": [6080, 5810],
+  "portsAttributes": {
+    "6080": {
+      "label": "Sim Desktop (noVNC)",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "postCreateCommand": "curl -LsSf https://astral.sh/uv/install.sh | sh && ~/.local/bin/uv sync",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.pylint",
+        "ms-python.mypy-type-checker",
+        "ms-python.black-formatter"
+      ]
+    }
+  }
+}
